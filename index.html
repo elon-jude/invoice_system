@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WASHKING Invoice Manager</title>
+<link rel="icon" type="image/png" href="assets/washking-logo.png">
 <style>
 :root{
   /* WashKing palette: blue #0088C8, orange #F36F3D, white */
@@ -83,7 +84,11 @@ button,input,select,textarea{font:inherit}input[type=checkbox]{accent-color:var(
 @media(max-width:380px){.logo-text{font-size:23px}.brand-content h1{font-size:29px}.login-card h2{font-size:27px}.form-options{font-size:11px}}
 
 #login-modal{
-  padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+  padding:
+  max(8px,env(safe-area-inset-top)) 
+  max(8px,env(safe-area-inset-right)) 
+  max(8px,env(safe-area-inset-bottom)) 
+  max(8px,env(safe-area-inset-left));
   overflow-y:auto;
   background:#eaf3f8;
 }
@@ -96,7 +101,8 @@ button,input,select,textarea{font:inherit}input[type=checkbox]{accent-color:var(
 }
 #login-modal .brand-section{
   min-height:0;
-  padding:clamp(28px,4.2vw,62px) clamp(28px,5.5vw,82px) 30px;
+  padding:clamp(28px,4.2vw,62px) 
+  clamp(28px,5.5vw,82px) 30px;
 }
 #login-modal .brand-logo{gap:16px}
 #login-modal .logo-symbol{width:58px;height:64px}
@@ -131,7 +137,8 @@ button,input,select,textarea{font:inherit}input[type=checkbox]{accent-color:var(
 }
 #login-modal .login-card{
   max-width:440px;
-  padding:clamp(24px,3vw,36px) clamp(22px,2.7vw,34px) 24px;
+  padding:clamp(24px,3vw,36px) 
+  clamp(22px,2.7vw,34px) 24px;
   border-radius:24px;
 }
 #login-modal .card-logo{width:48px;height:56px;margin-bottom:10px}
@@ -162,7 +169,12 @@ button,input,select,textarea{font:inherit}input[type=checkbox]{accent-color:var(
   #login-modal .login-card{max-width:460px}
 }
 @media(max-width:600px){
-  #login-modal{padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+  #login-modal{
+    padding:max(6px,env(safe-area-inset-top)) 
+    max(6px,env(safe-area-inset-right)) 
+    max(6px,env(safe-area-inset-bottom)) 
+    max(6px,env(safe-area-inset-left))
+  }
   #login-modal .login-container{border-radius:16px}
   #login-modal .brand-section{padding:22px 22px 18px}
   #login-modal .brand-logo{gap:11px}
@@ -391,6 +403,10 @@ button,input,select,textarea{font:inherit}input[type=checkbox]{accent-color:var(
   backdrop-filter:blur(9px);
 }
 #login-modal .auth-card-mark{display:flex;justify-content:center;width:47px;height:54px;margin:0 auto 17px}
+#login-modal .auth-card-brand{display:flex;flex-direction:column;align-items:center}
+#login-modal .auth-card-mark{width:min(220px,100%);height:48px;margin:0 auto 8px}
+#login-modal .auth-card-mark img{width:100%;height:100%;object-fit:contain}
+#login-modal .auth-card-brand .auth-brand-copy{display:none}
 #login-modal .auth-card h2{text-align:center;color:#073b57;font-size:34px;letter-spacing:-.045em;margin:0}
 #login-modal .auth-subtitle{text-align:center;color:#637887;font-size:13px;margin:8px 0 29px}
 #login-modal .auth-field{margin:17px 0}
@@ -482,6 +498,150 @@ button,input,select,textarea{font:inherit}input[type=checkbox]{accent-color:var(
 }
 @media(prefers-reduced-motion:reduce){
   #login-modal .auth-field input,#login-modal .auth-submit{transition:none}
+}
+
+.app{
+  --bg:#eef4f7;
+  --line:#dde8ed;
+  --surface:#fff;
+  --shadow:0 10px 32px rgba(20,63,82,.07);
+}
+.app .sidebar{
+  background:
+    radial-gradient(circle at 20% 0%,rgba(76,168,201,.22),transparent 28%),
+    linear-gradient(180deg,#073a54 0%,#092f43 100%);
+  border-right:1px solid rgba(255,255,255,.08);
+}
+.app .brand-mark{
+  width:42px;height:42px;border-radius:13px;
+  background:linear-gradient(135deg,#ff956f,#f36f3d);
+  box-shadow:0 8px 20px rgba(243,111,61,.26);
+}
+.app .nav button{
+  position:relative;border:1px solid transparent;
+  margin:1px 0;
+  transition:background .16s ease,color .16s ease,transform .16s ease;
+}
+.app .nav button:hover{
+  background:rgba(255,255,255,.11);
+  border-color:rgba(255,255,255,.06);
+  transform:translateX(2px);
+}
+.app .nav button.active{
+  background:linear-gradient(90deg,#fff,#edf7fb);
+  box-shadow:0 7px 18px rgba(3,30,44,.18),inset 3px 0 0 var(--gold);
+}
+.app .main{
+  background:
+    radial-gradient(circle at 100% 0%,rgba(0,136,200,.055),transparent 22rem),
+    var(--bg);
+  min-height:100vh;
+}
+.app .topbar{
+  height:44px;
+  margin-bottom:18px;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(178,199,209,.48);
+}
+.app .page-head{
+  position:relative;
+  overflow:hidden;
+  align-items:center;
+  min-height:98px;
+  margin-bottom:20px;
+  padding:21px 24px;
+  border:1px solid #dae9ef;
+  border-radius:16px;
+  background:linear-gradient(115deg,#fff 0%,#fff 58%,#edf7fb 100%);
+  box-shadow:var(--shadow);
+}
+.app .page-head::after{
+  content:"";
+  position:absolute;
+  width:150px;height:150px;
+  right:-82px;top:-98px;
+  border:20px solid rgba(0,136,200,.07);
+  border-radius:50%;
+  pointer-events:none;
+}
+.app .page-head h1{font-size:29px;color:#12394e}
+.app .page-head p{color:#6a818f}
+.app .card{
+  border-color:rgba(196,212,220,.88);
+  box-shadow:0 8px 24px rgba(20,63,82,.055);
+}
+.app .stat{
+  position:relative;
+  overflow:hidden;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.app .stat::after{
+  content:"";
+  position:absolute;
+  width:70px;height:70px;
+  right:-38px;bottom:-42px;
+  border:12px solid rgba(0,136,200,.055);
+  border-radius:50%;
+}
+.app .stat:hover{
+  transform:translateY(-3px);
+  border-color:#b5d5e3;
+  box-shadow:0 13px 30px rgba(20,63,82,.09);
+}
+.app .stat-icon{
+  background:linear-gradient(135deg,#e6f4fa,#d9edf6);
+  box-shadow:inset 0 0 0 1px rgba(0,136,200,.08);
+}
+.app .stat-value{color:#173a4b}
+.app .money{
+  min-height:112px;
+  border-left:4px solid #a8bac5;
+  transition:transform .18s ease;
+}
+.app .money:hover{transform:translateY(-2px)}
+.app .money.green{border-left-color:#0088c8}
+.app .money.gold{border-left-color:#f36f3d}
+.app .money.red{border-left-color:#c75d58}
+.app .section{
+  border-radius:16px;
+}
+.app .section-head h2{color:#17394a;font-size:15px}
+.app .btn{
+  border-radius:10px;
+  box-shadow:0 6px 14px rgba(0,136,200,.13);
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+}
+.app .btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,136,200,.18)}
+.app .btn.secondary{
+  box-shadow:none;
+  background:#fff;
+  border-color:#d4e1e7;
+}
+.app table tbody tr{transition:background .12s ease}
+.app table tbody tr:hover{background:#eef7fb}
+.app th{padding-top:12px;padding-bottom:12px}
+.app td{padding-top:14px;padding-bottom:14px}
+.app .tier-card{
+  background:linear-gradient(150deg,#fff,#f8fbfc);
+  box-shadow:inset 0 0 0 1px rgba(215,226,232,.7);
+}
+.app .tier-card:nth-child(1){border-top:3px solid #0088c8}
+.app .tier-card:nth-child(2){border-top:3px solid #f36f3d}
+.app .tier-card:nth-child(3){border-top:3px solid #b94f49}
+.app .searchbar input,.app .field input,.app .field select,.app .field textarea{
+  background:#fbfdfe;
+  border-color:#d5e2e8;
+  border-radius:10px;
+}
+.app .modal{border-radius:18px}
+.app .toast{
+  border-left:4px solid #f36f3d;
+  border-radius:11px;
+}
+@media(max-width:720px){
+  .app .main{background:var(--bg)}
+  .app .page-head{min-height:88px;padding:18px;border-radius:13px}
+  .app .page-head h1{font-size:24px}
 }
 
 .toast{position:fixed;right:25px;bottom:25px;background:var(--ink);color:#fff;padding:12px 15px;border-radius:9px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s;z-index:50}.toast.show{opacity:1;transform:none}
@@ -579,13 +739,732 @@ button,input,select,textarea{font:inherit}input[type=checkbox]{accent-color:var(
 @media(prefers-reduced-motion:reduce){
   #login-modal .auth-submit{transition:none}
 }
+
+/* Modern application shell */
+:root{
+  --bg:#f4f7f8;
+  --surface:#ffffff;
+  --ink:#172b38;
+  --muted:#71838d;
+  --line:#e4eaed;
+  --brand:#087ca9;
+  --brand2:#06678f;
+  --brandInk:#087395;
+  --brandSoft:#eaf4f7;
+  --navy:#092f43;
+  --gold:#f47a55;
+  --goldSoft:#fff1ec;
+  --orangeInk:#b95232;
+  --shadow:0 10px 34px rgba(30,62,76,.07);
+}
+.app{background:var(--bg)}
+.sidebar{
+  width:248px;
+  padding:20px 14px;
+  background:#092f43;
+  border-right:1px solid rgba(255,255,255,.06);
+  box-shadow:12px 0 30px rgba(19,48,61,.06);
+}
+.sidebar-header{margin-bottom:20px}
+.brand{padding:4px 8px 10px;gap:12px}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#f79a78,#f36f3d);
+  box-shadow:0 8px 20px rgba(243,111,61,.22);
+  font-size:16px;
+}
+.brand strong{font-size:15px;letter-spacing:.01em}
+.app .brand-logo{display:block;width:150px;height:32px;object-fit:contain;object-position:left center;flex:none}
+.app .brand-copy{display:none}
+.app.sidebar-collapsed .brand-logo{width:38px;height:38px}
+.app.sidebar-collapsed .brand{padding:4px 0}
+.brand span{color:#91b2c1;font-size:10px}
+.sidebar-toggle{border:0;background:rgba(255,255,255,.07);border-radius:8px}
+.nav-title{margin:10px 11px 7px;color:#718f9d;font-size:9px}
+.nav{gap:3px}
+.nav button{
+  border:1px solid transparent;border-radius:9px;
+  padding:10px 11px;color:#bdd0d8;font-size:12px;
+  transition:.16s ease;
+}
+.nav button:hover{background:rgba(255,255,255,.07);color:#fff;transform:none}
+.nav button.active{
+  background:#fff;color:#0c4057;font-weight:800;
+  box-shadow:0 8px 22px rgba(3,23,34,.16);
+  border-color:rgba(255,255,255,.5);
+}
+.main{margin-left:248px;width:calc(100% - 248px);padding:22px 28px 38px}
+.topbar{height:38px;margin-bottom:12px;padding:0;border:0}
+.page{max-width:1180px}
+.page-head{
+  min-height:82px;margin-bottom:16px;padding:18px 20px;
+  border:1px solid #e0e8eb;border-radius:13px;
+  background:linear-gradient(120deg,#fff 70%,#edf6f8);
+  box-shadow:0 8px 24px rgba(30,62,76,.055);
+}
+.page-head h1{font-size:25px;color:#17394a;margin-bottom:3px}
+.page-head p{font-size:12px}
+.card{border:1px solid #e1e8eb;border-radius:12px;box-shadow:var(--shadow)}
+.stat{padding:15px 16px}
+.stat-label{font-size:9px;font-weight:800;letter-spacing:.07em}
+.stat-icon{width:28px;height:28px;border-radius:8px}
+.stat-value{font-size:23px;margin-top:8px}
+.money{padding:16px 17px;min-height:100px}
+.money.green{background:linear-gradient(135deg,#edf7fa,#f7fbfc);color:#087395}
+.money.gold{background:linear-gradient(135deg,#fff3ed,#fffaf8);color:#b95232}
+.money.red{background:linear-gradient(135deg,#fdefee,#fffafa);color:#a6403c}
+.section{padding:16px}
+.section-head{margin-bottom:12px}
+.section h2{font-size:13px}
+.tier-card{border-radius:10px;background:#fff}
+.table-wrap table{font-size:11px}
+th{font-size:9px;padding:9px}
+td{padding:10px 9px}
+.btn{border-radius:8px;padding:9px 13px;font-size:11px;box-shadow:0 5px 12px rgba(8,124,169,.12)}
+.btn.secondary{box-shadow:none}
+.field input,.field select,.field textarea,.searchbar input{
+  border-radius:8px;background:#fbfcfd
+}
+.modal{border-radius:14px}
+.modal-head{padding:15px 18px}
+.modal-body{padding:18px}
+
+/* Modern sign-in */
+#login-modal{
+  padding:18px;
+  background:#092f43;
+  overflow:auto;
+}
+#login-modal .login-container,
+#login-modal .auth-shell{
+  width:min(1080px,calc(100vw - 36px));
+  min-height:min(680px,calc(100vh - 36px));
+  grid-template-columns:1.12fr .88fr;
+  border-radius:16px;
+  box-shadow:0 24px 70px rgba(3,24,36,.28);
+}
+#login-modal .brand-section,
+#login-modal .auth-brand-panel{
+  min-height:680px;
+  padding:42px 48px 30px;
+  background:
+    linear-gradient(115deg,rgba(5,45,65,.94),rgba(5,55,79,.72)),
+    url("assets/washking-toilet-facility.jpg") center/cover no-repeat;
+  border-radius:16px 0 0 16px;
+}
+#login-modal .brand-section::after,
+#login-modal .auth-brand-panel::before{
+  background:transparent;
+}
+#login-modal .logo-symbol,#login-modal .auth-brand-mark{
+  width:50px;height:56px
+}
+#login-modal .logo-text,#login-modal .auth-brand-copy strong{
+  font-size:34px
+}
+#login-modal .logo-text small,#login-modal .auth-brand-copy small{
+  margin-top:7px;font-size:8px
+}
+#login-modal .brand-content,#login-modal .auth-brand-message{
+  max-width:430px;margin:24px 0 0
+}
+#login-modal .eyebrow,#login-modal .auth-eyebrow{
+  margin-bottom:14px;font-size:9px
+}
+#login-modal .brand-content h1,#login-modal .auth-brand-message h1{
+  font-size:clamp(38px,4vw,54px);letter-spacing:-.04em
+}
+#login-modal .brand-description,#login-modal .auth-intro{
+  margin-top:14px;font-size:14px
+}
+#login-modal .features{margin-top:20px;gap:8px}
+#login-modal .feature-icon{width:38px;height:38px;border-radius:10px;font-size:18px}
+#login-modal .feature-text strong{font-size:13px}
+#login-modal .feature-text small{font-size:10px}
+#login-modal .brand-footer,#login-modal .auth-brand-footer{margin-top:18px}
+#login-modal .login-section,#login-modal .auth-login-panel{
+  min-height:680px;padding:30px;
+  background:#f7f9fa
+}
+#login-modal .login-card,#login-modal .auth-card{
+  max-width:380px;padding:32px 30px;
+  border-radius:14px;
+  box-shadow:0 14px 38px rgba(22,58,74,.09)
+}
+#login-modal .card-logo,#login-modal .auth-card-mark{
+  width:42px;height:48px;margin-bottom:9px
+}
+#login-modal .login-card h2,#login-modal .auth-card h2{
+  font-size:29px
+}
+#login-modal .subtitle,#login-modal .auth-subtitle{
+  margin:6px 0 18px;font-size:13px
+}
+#login-modal .form-group,#login-modal .auth-field{margin-bottom:12px}
+#login-modal .form-group label,#login-modal .auth-field label{font-size:12px;margin-bottom:6px}
+#login-modal .form-group input,#login-modal .auth-field input{
+  height:46px;border-radius:9px;font-size:14px
+}
+#login-modal .form-options,#login-modal .auth-form-options{margin:10px 0 14px;font-size:12px}
+#login-modal .login-button,#login-modal .auth-submit{
+  height:48px;border-radius:9px;font-size:16px
+}
+#login-modal .security-note,#login-modal .auth-secure{
+  margin-top:12px;font-size:10px
+}
+#login-modal .copyright,#login-modal .auth-copyright{bottom:10px}
+@media(max-width:900px){
+  #login-modal .login-container,#login-modal .auth-shell{
+    width:min(720px,100%);min-height:0;grid-template-columns:1fr
+  }
+  #login-modal .brand-section,#login-modal .auth-brand-panel{
+    min-height:300px;border-radius:16px 16px 0 0
+  }
+  #login-modal .login-section,#login-modal .auth-login-panel{min-height:500px;border-radius:0 0 16px 16px}
+  #login-modal .features{display:none}
+}
+@media(max-width:600px){
+  #login-modal{padding:8px;align-items:flex-start}
+  #login-modal .login-container,#login-modal .auth-shell{width:100%;border-radius:13px}
+  #login-modal .brand-section,#login-modal .auth-brand-panel{
+    min-height:220px;padding:22px;border-radius:13px 13px 0 0
+  }
+  #login-modal .brand-content,#login-modal .auth-brand-message{margin-top:16px}
+  #login-modal .brand-content h1,#login-modal .auth-brand-message h1{font-size:31px}
+  #login-modal .brand-description,#login-modal .auth-intro{display:none}
+  #login-modal .brand-footer,#login-modal .auth-brand-footer{display:none}
+  #login-modal .login-section,#login-modal .auth-login-panel{min-height:0;padding:20px 14px 38px;border-radius:0 0 13px 13px}
+  #login-modal .login-card,#login-modal .auth-card{padding:24px 20px}
+}
+
+/* Polished workspace finish */
+body{
+  background:
+    linear-gradient(135deg,rgba(0,136,200,.018) 25%,transparent 25%) 0 0/24px 24px,
+    #f3f6f7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.app .sidebar{
+  width:232px;
+  padding:18px 12px;
+  background:
+    linear-gradient(180deg,rgba(16,92,125,.3),transparent 180px),
+    #0a3448;
+}
+.app.sidebar-collapsed .sidebar{width:72px}
+.app.sidebar-collapsed .main{margin-left:72px;width:calc(100% - 72px)}
+.app .main{
+  margin-left:232px;
+  width:calc(100% - 232px);
+  padding:20px 26px 42px;
+  background:
+    radial-gradient(circle at 85% 5%,rgba(72,154,183,.07),transparent 260px),
+    #f3f6f7;
+}
+.app .brand-mark{
+  width:36px;height:36px;border-radius:10px;
+  font-size:15px;
+}
+.app .brand strong{font-size:14px}
+.app .nav-title{
+  margin-top:12px;margin-bottom:5px;
+  color:#86a4b1;
+  font-size:8px;
+  letter-spacing:.15em;
+}
+.app .nav button{
+  min-height:40px;
+  padding:9px 10px;
+  border-radius:8px;
+  font-size:12px;
+  color:#c3d4dc;
+}
+.app .nav button.active{
+  color:#12384a;
+  background:#fafdfe;
+  box-shadow:0 7px 18px rgba(2,28,42,.14);
+}
+.app .nav button.active::before{
+  content:"";
+  position:absolute;
+  left:-1px;top:9px;bottom:9px;
+  width:3px;border-radius:3px;
+  background:#f36f3d;
+}
+.app .icon{font-size:13px}
+.app .sidebar-foot{color:#7f9eab}
+.app .topbar{
+  height:34px;margin-bottom:10px;
+  border-bottom:1px solid #dde7ea;
+}
+.app .crumb{font-size:11px;font-weight:700;color:#6d818b}
+.app .page-head{
+  min-height:76px;
+  margin-bottom:14px;
+  padding:16px 18px;
+  border-radius:12px;
+  background:
+    linear-gradient(100deg,rgba(255,255,255,.98),rgba(248,252,253,.94)),
+    #fff;
+  box-shadow:0 7px 22px rgba(30,62,76,.055);
+}
+.app .page-head h1{font-size:24px;letter-spacing:-.035em}
+.app .page-head p{font-size:11px}
+.app .grid4{gap:10px}
+.app .grid3{gap:10px}
+.app .stat{
+  min-height:118px;
+  padding:14px 15px;
+  border-radius:11px;
+  background:
+    linear-gradient(145deg,#fff 72%,#f8fbfc);
+}
+.app .stat-top{align-items:flex-start}
+.app .stat-label{margin-top:4px}
+.app .stat-icon{
+  width:32px;height:32px;
+  border-radius:9px;
+  background:#edf5f8;
+  color:#087da5;
+  border:1px solid #ddeaf0;
+}
+.app .stat-value{margin-top:12px;font-size:26px}
+.app .stat-note{font-size:9px}
+.app .money{
+  min-height:96px;
+  border-radius:11px;
+  border-left-width:3px;
+  padding:14px 16px;
+}
+.app .money .stat-value{font-size:21px;margin-top:9px}
+.app .section{
+  border-radius:11px;
+  padding:15px;
+  background:#fff;
+  box-shadow:0 7px 22px rgba(30,62,76,.045);
+}
+.app .section-head h2{font-size:13px}
+.app .section-sub{font-size:10px}
+.app .tier-card{
+  border-radius:9px;
+  border:1px solid #e4eaed;
+  padding:14px;
+}
+.app .tier-card:nth-child(1){border-top:3px solid #087da5}
+.app .tier-card:nth-child(2){border-top:3px solid #ef815d}
+.app .tier-card:nth-child(3){border-top:3px solid #b95a55}
+.app .tier-card h3{font-size:12px}
+.app .tier-card p{font-size:10px}
+.app table{font-size:11px}
+.app th{
+  height:38px;
+  background:#fafcfd;
+  color:#7a8e98;
+  border-bottom:1px solid #e7edf0;
+}
+.app td{
+  height:46px;
+  border-bottom:1px solid #edf1f3;
+}
+.app tbody tr:last-child td{border-bottom:0}
+.app .btn{
+  height:36px;
+  border-radius:8px;
+  padding:8px 12px;
+  font-size:10px;
+  letter-spacing:.01em;
+}
+.app .btn.small{height:30px;padding:6px 9px}
+.app .searchbar input,.app .field input,.app .field select,.app .field textarea{
+  height:38px;
+  border-radius:8px;
+  background:#fbfcfd;
+  border-color:#dfe7ea;
+  font-size:11px;
+}
+.app .field textarea{height:auto}
+.app .badge{
+  height:23px;
+  border-radius:6px;
+  padding:4px 7px;
+  font-size:9px;
+}
+.app .ceo-kpi{border-radius:11px}
+.app .ceo-panel{border-radius:11px}
+.app .ceo-periodbar{border-radius:11px}
+.app .ceo-period-field select,.app .ceo-period-field input{height:36px}
+.app .modal-backdrop{background:rgba(4,30,43,.48);backdrop-filter:blur(5px)}
+.app .modal{border:1px solid rgba(255,255,255,.7);border-radius:14px}
+
+#login-modal.auth-modal,
+#login-modal{
+  background:
+    radial-gradient(circle at 18% 12%,rgba(54,141,174,.16),transparent 240px),
+    #082e41;
+}
+#login-modal .auth-shell{
+  min-height:min(650px,calc(100vh - 36px));
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:15px;
+  box-shadow:0 30px 90px rgba(2,20,31,.38);
+}
+#login-modal .auth-brand-panel{
+  min-height:min(650px,calc(100vh - 36px));
+  border-radius:15px 0 0 15px;
+  background:
+    linear-gradient(115deg,rgba(5,45,64,.96),rgba(7,73,100,.62)),
+    url("assets/washking-toilet-facility.jpg") center/cover no-repeat;
+}
+#login-modal .auth-brand-message h1{
+  max-width:420px;
+  font-size:clamp(38px,4vw,52px);
+  letter-spacing:-.055em;
+}
+#login-modal .auth-login-panel{
+  min-height:min(650px,calc(100vh - 36px));
+  background:#f7f9fa;
+  border-radius:0 15px 15px 0;
+}
+#login-modal .auth-card{
+  max-width:360px;
+  border-radius:13px;
+  border:1px solid #edf1f3;
+  box-shadow:0 16px 44px rgba(25,61,77,.1);
+}
+#login-modal .auth-card h2{font-size:27px}
+#login-modal .auth-submit{
+  background:linear-gradient(135deg,#f47a55,#ed6742);
+  box-shadow:0 9px 18px rgba(237,103,66,.22);
+}
+
+@media(max-width:1120px){
+  .app .sidebar{width:210px}
+  .app .main{margin-left:210px;width:calc(100% - 210px)}
+  .app.sidebar-collapsed .main{margin-left:72px;width:calc(100% - 72px)}
+}
+@media(max-width:720px){
+  .app .sidebar{width:100%}
+  .app .main{margin:0;width:100%;padding:14px 12px 28px}
+  .app .topbar{display:none}
+  .app .nav button{min-height:38px}
+  .app .page-head{min-height:68px;padding:14px}
+  .app .page-head h1{font-size:21px}
+  .app .stat{min-height:104px}
+  #login-modal .auth-shell{border-radius:13px}
+  #login-modal .auth-brand-panel{border-radius:13px 13px 0 0}
+  #login-modal .auth-login-panel{border-radius:0 0 13px 13px}
+}
+
+/* Centered, photo-backed sign-in */
+#login-modal{
+  align-items:center;
+  justify-content:center;
+  overflow:auto;
+  padding:0;
+  isolation:isolate;
+  background:#061c29;
+}
+#login-modal::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(ellipse at 17% 82%,rgba(243,111,61,.15),transparent 42%),
+    radial-gradient(ellipse at 88% 18%,rgba(0,136,200,.2),transparent 44%),
+    linear-gradient(110deg,rgba(4,20,31,.72),rgba(4,24,37,.58) 52%,rgba(4,21,32,.76)),
+    url("assets/washking-toilet-facility.jpg") center 52%/cover no-repeat;
+  transform:scale(1.015);
+  animation:auth-background-in .9s ease both;
+}
+#login-modal .auth-shell{
+  align-self:center;
+  display:block;
+  width:100%;
+  min-height:100vh;
+  min-height:100dvh;
+  color:#eaf4f8;
+  background:transparent;
+  animation:auth-page-in .55s ease both;
+}
+#login-modal .auth-login-panel{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:36px 20px 76px;
+  overflow:visible;
+  background:transparent;
+}
+#login-modal .auth-card{
+  position:relative;
+  width:min(430px,100%);
+  max-width:430px;
+  padding:34px 38px 28px;
+  border:1px solid rgba(202,225,237,.25);
+  border-radius:20px;
+  background:rgba(9,31,45,.76);
+  box-shadow:0 28px 80px rgba(0,12,22,.38),inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  animation:auth-card-in .65s .08s ease both;
+}
+#login-modal .auth-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  right:20px;
+  left:20px;
+  height:2px;
+  border-radius:0 0 2px 2px;
+  background:linear-gradient(90deg,#0088c8 0%,#f36f3d 62%,#df7896 100%);
+  opacity:.9;
+}
+#login-modal .auth-card-brand{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-bottom:25px;
+  color:#f5fbff;
+}
+#login-modal .auth-card-mark{
+  width:56px;
+  height:64px;
+  margin:0 auto 7px;
+  padding:2px;
+  border:1px solid rgba(255,255,255,.65);
+  border-radius:12px;
+  background:rgba(255,255,255,.96);
+  box-shadow:0 5px 16px rgba(0,0,0,.14);
+}
+#login-modal .auth-card-mark svg path{fill:#0088c8}
+#login-modal .auth-card-mark svg text{fill:#073b57}
+#login-modal .auth-brand-copy{text-align:center}
+#login-modal .auth-brand-copy strong{
+  display:block;
+  color:#fff;
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:.075em;
+}
+#login-modal .auth-brand-copy small{
+  display:block;
+  margin-top:5px;
+  color:#a9c5d3;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.2em;
+}
+#login-modal .auth-card h2{
+  color:#f4f8fb;
+  font-size:29px;
+  font-weight:700;
+  letter-spacing:-.04em;
+}
+#login-modal .auth-subtitle{
+  margin:7px 0 25px;
+  color:#b5c8d2;
+  font-size:13px;
+}
+#login-modal .auth-field{margin:15px 0}
+#login-modal .auth-field label{
+  margin-bottom:7px;
+  color:#d5e2e8;
+  font-size:12px;
+  font-weight:600;
+}
+#login-modal .auth-input-wrap{position:relative}
+#login-modal .auth-field input{
+  height:48px;
+  padding:0 14px 0 43px;
+  border:1px solid rgba(181,207,220,.25);
+  border-radius:10px;
+  background:rgba(245,250,253,.07);
+  color:#f6fafc;
+  font-size:14px;
+  transition:border-color .2s,background .2s,box-shadow .2s;
+}
+#login-modal .auth-field input::placeholder{color:#91a9b5}
+#login-modal .auth-field input:focus{
+  border-color:#54b4df;
+  background:rgba(245,250,253,.1);
+  box-shadow:0 0 0 3px rgba(45,157,201,.19);
+}
+#login-modal .auth-field-icon{
+  position:absolute;
+  z-index:1;
+  top:50%;
+  left:14px;
+  width:17px;
+  height:17px;
+  color:#8db6c8;
+  transform:translateY(-50%);
+  pointer-events:none;
+}
+#login-modal .auth-field-icon svg{
+  display:block;
+  width:100%;
+  height:100%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#login-modal .auth-input-wrap input{padding-right:70px}
+#login-modal .auth-toggle{
+  right:8px;
+  color:#9cc8da;
+  transition:color .16s,background .16s;
+}
+#login-modal .auth-toggle:hover{color:#fff;background:rgba(255,255,255,.08)}
+#login-modal .auth-form-options{
+  margin:14px 0 18px;
+  color:#bdccd4;
+  font-size:12px;
+}
+#login-modal .auth-remember{color:#bdccd4}
+#login-modal .auth-remember input{width:15px;height:15px}
+#login-modal .auth-forgot{color:#70c4e8;font-size:12px}
+#login-modal .auth-forgot:hover{color:#b4e7fa}
+#login-modal .auth-notice{
+  display:block;
+  max-height:0;
+  margin:0;
+  padding:0 12px;
+  overflow:hidden;
+  border-radius:8px;
+  opacity:0;
+  transition:max-height .2s ease,opacity .2s ease,margin .2s ease,padding .2s ease;
+}
+#login-modal .auth-notice:not(:empty){
+  max-height:5rem;
+  margin:0 0 13px;
+  padding:10px 12px;
+  opacity:1;
+}
+#login-modal .auth-notice.success{background:rgba(37,115,77,.2);color:#b0e5c7}
+#login-modal .auth-submit{
+  height:49px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:10px;
+  background:linear-gradient(110deg,#0879a8 0%,#0088c8 68%,#df7896 100%);
+  box-shadow:0 9px 22px rgba(0,105,154,.27);
+  color:#fff;
+  font-size:14px;
+  letter-spacing:.01em;
+  transition:background .18s,transform .18s,box-shadow .18s;
+}
+#login-modal .auth-submit:hover{
+  background:linear-gradient(110deg,#168eb9 0%,#148bc0 62%,#e47b72 100%);
+  box-shadow:0 12px 26px rgba(0,105,154,.34);
+  transform:translateY(-1px);
+}
+#login-modal .auth-submit:active{transform:translateY(0)}
+#login-modal .auth-submit[aria-busy="true"] #buttonText::before{
+  content:"";
+  display:inline-block;
+  width:13px;
+  height:13px;
+  margin-right:9px;
+  vertical-align:-2px;
+  border:2px solid rgba(255,255,255,.42);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:auth-spin .7s linear infinite;
+}
+#login-modal .auth-secure{
+  margin:17px 0 0;
+  color:#a9c0cb;
+  font-size:10px;
+}
+#login-modal .auth-secure svg{
+  width:15px;
+  height:15px;
+  color:#77bdda;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#login-modal .auth-copyright{
+  position:absolute;
+  right:16px;
+  bottom:18px;
+  left:16px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:5px 16px;
+  color:rgba(222,237,244,.76);
+  font-size:10px;
+  text-align:center;
+}
+#login-modal .auth-copyright span{color:inherit}
+#login-modal .auth-brand-panel,#login-modal .auth-shape{display:none}
+@keyframes auth-background-in{from{opacity:.55}to{opacity:1}}
+@keyframes auth-page-in{from{opacity:0}to{opacity:1}}
+@keyframes auth-card-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes auth-spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){
+  #login-modal{padding:0}
+  #login-modal .auth-login-panel{padding:24px 18px 78px}
+  #login-modal .auth-card{padding:28px 24px 24px;border-radius:17px}
+  #login-modal .auth-card-brand{margin-bottom:20px}
+  #login-modal .auth-card-mark{width:51px;height:58px}
+  #login-modal .auth-card h2{font-size:27px}
+  #login-modal .auth-subtitle{margin-bottom:21px}
+}
+@media(max-width:360px){
+  #login-modal .auth-login-panel{padding-right:12px;padding-left:12px}
+  #login-modal .auth-card{padding-right:18px;padding-left:18px}
+  #login-modal .auth-form-options{font-size:11px}
+}
+@media(max-height:700px) and (min-width:601px){
+  #login-modal .auth-shell{align-self:flex-start}
+  #login-modal .auth-login-panel{justify-content:flex-start;padding-top:18px;padding-bottom:60px}
+  #login-modal .auth-card{padding:24px 32px 22px}
+  #login-modal .auth-card-brand{margin-bottom:14px}
+  #login-modal .auth-card-mark{width:46px;height:52px;margin-bottom:4px}
+  #login-modal .auth-subtitle{margin-bottom:17px}
+  #login-modal .auth-field{margin:10px 0}
+  #login-modal .auth-field input{height:42px}
+  #login-modal .auth-form-options{margin:10px 0 12px}
+  #login-modal .auth-secure{margin-top:12px}
+  #login-modal .auth-copyright{bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #login-modal::before,#login-modal .auth-shell,#login-modal .auth-card{animation:none}
+  #login-modal .auth-submit,#login-modal .auth-field input,#login-modal .auth-notice{transition:none}
+  #login-modal .auth-submit[aria-busy="true"] #buttonText::before{animation:none}
+}
+.app .sidebar{
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.app .sidebar-foot{
+  position:static;
+  margin-top:auto;
+  padding-top:20px;
+}
+.app .nav button.active::before{display:none}
+@media(max-width:720px){
+  .app .sidebar{height:auto;overflow:visible}
+  .app .sidebar-foot{display:none}
+}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
   <div class="sidebar-header">
-    <div class="brand"><div class="brand-mark">W</div><div class="brand-copy"><strong>WASHKING</strong><span>Invoice Manager</span></div></div>
+    <div class="brand"><img class="brand-logo" src="assets/washking-logo.png" alt="WashKing"><div class="brand-copy"><strong>WASHKING</strong><span>Invoice Manager</span></div></div>
     <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">‹</button>
   </div>
   <div class="nav-title">Workspace</div>
@@ -1037,52 +1916,32 @@ button,input,select,textarea{font:inherit}input[type=checkbox]{accent-color:var(
 </div>
 <div class="modal-backdrop" id="login-modal">
   <main class="auth-shell">
-    <section class="auth-brand-panel" aria-label="WASHKING invoice management">
-      <a class="auth-brand" href="#" aria-label="WASHKING">
-        <span class="auth-brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 74">
-            <path fill="currentColor" d="M7 7 19 15 32 5 45 15 57 7 54 22 32 31 10 22Z"/>
-            <text x="32" y="66" text-anchor="middle" fill="currentColor" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700">W</text>
-          </svg>
-        </span>
-        <span class="auth-brand-copy"><strong>WASHKING</strong><small>YOUR BUSINESS, IN BALANCE</small></span>
-      </a>
-
-      <div class="auth-brand-message">
-        <p class="auth-eyebrow">INVOICE &amp; PAYMENT MANAGEMENT</p>
-        <h1>Every invoice.<br><span>Handled clearly.</span></h1>
-        <p class="auth-intro">Customers, invoices and payments. All in one place.</p>
-      </div>
-      <div class="auth-brand-footer">
-        <div>WASHKING · STAFF WORKSPACE</div>
-        <div class="auth-photo-credit">
-          Facility photo:
-          <a href="https://www.cr8washrooms.co.uk/blog/what-is-the-correct-workplace-toilet-ratio" target="_blank" rel="noopener noreferrer">CR8 Washrooms</a>
-          · used with permission · cropped and color-overlaid
-        </div>
-      </div>
-    </section>
-
     <section class="auth-login-panel" aria-label="Staff sign in">
-      <span class="auth-shape auth-shape-one" aria-hidden="true"></span>
-      <span class="auth-shape auth-shape-two" aria-hidden="true"></span>
       <article class="auth-card">
-        <div class="auth-card-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 74">
-            <path fill="#0088c8" d="M7 7 19 15 32 5 45 15 57 7 54 22 32 31 10 22Z"/>
-            <text x="32" y="66" text-anchor="middle" fill="#073b57" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700">W</text>
-          </svg>
+        <div class="auth-card-brand">
+          <div class="auth-card-mark" aria-hidden="true">
+            <img src="assets/washking-logo.png" alt="WashKing">
+          </div>
+          <div class="auth-brand-copy"><strong>WASHKING</strong><small>YOUR BUSINESS, IN BALANCE</small></div>
         </div>
         <h2>Welcome back</h2>
-        <p class="auth-subtitle">Sign in to your WASHKING account</p>
+        <p class="auth-subtitle">Sign in to your WashKing workspace.</p>
         <form id="login-form">
           <div class="auth-field">
             <label for="username">Username</label>
-            <input id="username" name="username" type="text" placeholder="Enter your username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+            <div class="auth-input-wrap">
+              <span class="auth-field-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+              </span>
+              <input id="username" name="username" type="text" placeholder="Enter your username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" required>
+            </div>
           </div>
           <div class="auth-field">
             <label for="password">Password</label>
             <div class="auth-input-wrap">
+              <span class="auth-field-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+              </span>
               <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
               <button class="auth-toggle" id="togglePassword" type="button" aria-label="Show password">Show</button>
             </div>
@@ -1092,13 +1951,15 @@ button,input,select,textarea{font:inherit}input[type=checkbox]{accent-color:var(
             <button class="auth-forgot" type="button" id="forgotPassword">Forgot password?</button>
           </div>
           <p class="auth-notice" id="message" role="alert" aria-live="polite"></p>
-          <button class="auth-submit" type="submit" id="loginButton"><span id="buttonText">Sign in</span></button>
+          <button class="auth-submit" type="submit" id="loginButton" aria-busy="false"><span id="buttonText">Sign in</span><span aria-hidden="true"> →</span></button>
         </form>
 
-        <p class="auth-secure"><span aria-hidden="true">◈</span>Protected access for authorized staff</p>
-        <p class="auth-demo-note">Authorized staff sign-in · Connected to WASHKING</p>
+        <p class="auth-secure">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          Authorised access only
+        </p>
       </article>
-      <p class="auth-copyright">© <span id="year"></span> WASHKING</p>
+      <footer class="auth-copyright"><span>Cleaner Spaces. Better Living.</span><span>© 2026 WashKing. All rights reserved.</span></footer>
     </section>
   </main>
 </div>
@@ -1149,14 +2010,14 @@ function printPaymentReceipt(invoice,payment){
 <title>${escapeHtml(receiptNumber)}</title><style>
 *{box-sizing:border-box}body{margin:0;padding:36px;background:#f3f8fb;color:#12222f;font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
 .receipt{max-width:680px;margin:auto;background:#fff;border:1px solid #dce7ee;border-radius:14px;padding:38px;box-shadow:0 10px 30px rgba(7,59,87,.08)}
-header{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid #0088c8;padding-bottom:20px}.brand{font-size:22px;font-weight:800;color:#073b57}.brand small{display:block;font-size:12px;font-weight:500;color:#5d7382}.tag{text-align:right;color:#5d7382;font-size:12px}.tag strong{display:block;color:#12222f;font-size:16px}
+header{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid #0088c8;padding-bottom:20px}.brand{font-size:22px;font-weight:800;color:#073b57}.brand img{display:block;width:180px;height:40px;object-fit:contain;object-position:left center}.brand small{display:block;font-size:12px;font-weight:500;color:#5d7382}.tag{text-align:right;color:#5d7382;font-size:12px}.tag strong{display:block;color:#12222f;font-size:16px}
 h1{font-size:24px;margin:26px 0 4px}.muted{color:#5d7382;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}.label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#5d7382;font-weight:700}.value{font-weight:650;margin-top:3px;overflow-wrap:anywhere}
 table{width:100%;border-collapse:collapse;margin-top:18px}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #dce7ee}th{font-size:11px;color:#5d7382;text-transform:uppercase}td:last-child,th:last-child{text-align:right}.amount{font-size:20px;font-weight:800;color:#00699e}
 .balance{margin-top:20px;padding:16px;background:#e5f4fb;border-radius:10px;display:flex;justify-content:space-between;font-weight:700}.foot{margin-top:28px;padding-top:16px;border-top:1px solid #dce7ee;text-align:center;color:#5d7382;font-size:12px}.actions{text-align:center;margin:18px}.actions button{background:#0088c8;border:0;color:white;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer}
 @media print{body{padding:0;background:#fff}.receipt{border:0;box-shadow:none;max-width:none;padding:18px}.actions{display:none}}
 @media(max-width:560px){body{padding:12px}.receipt{padding:22px}.grid{grid-template-columns:1fr}header{flex-direction:column}.tag{text-align:left}}
 </style></head><body><main class="receipt">
-<header><div class="brand">WASHKING<small>Payment receipt</small></div><div class="tag"><strong>${escapeHtml(receiptNumber)}</strong>Issued ${escapeHtml(issuedAt)}</div></header>
+<header><div class="brand"><img src="assets/washking-logo.png" alt="WashKing"><small>Payment receipt</small></div><div class="tag"><strong>${escapeHtml(receiptNumber)}</strong>Issued ${escapeHtml(issuedAt)}</div></header>
 <h1>Payment received</h1><div class="muted">Thank you. This receipt confirms the payment recorded below.</div>
 <div class="grid"><div><div class="label">Received from</div><div class="value">${escapeHtml(customer.name||invoice.customer_name||"Customer")}</div><div class="muted">${escapeHtml(customer.phone||"")}</div></div>
 <div><div class="label">Invoice</div><div class="value">${escapeHtml(invoice.invoice_number||"—")}</div><div class="muted">Invoice total: ${receiptMoney(invoice.total_amount)}</div></div></div>
@@ -1180,11 +2041,11 @@ function printCurrentInvoice(){
   popup.document.open();
   popup.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Invoice ${escapeHtml(invoice.invoice_number)}</title><style>
 *{box-sizing:border-box}body{margin:0;padding:36px;background:#f3f8fb;color:#12222f;font:14px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}.sheet{max-width:780px;margin:auto;background:#fff;border:1px solid #dce7ee;border-radius:14px;padding:38px;box-shadow:0 10px 30px rgba(7,59,87,.08)}
-header{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid #0088c8;padding-bottom:20px}.brand{font-size:23px;font-weight:800;color:#073b57}.brand small{display:block;font-size:12px;font-weight:500;color:#5d7382}.tag{text-align:right;color:#5d7382;font-size:12px}.tag strong{display:block;color:#12222f;font-size:18px}
+header{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid #0088c8;padding-bottom:20px}.brand{font-size:23px;font-weight:800;color:#073b57}.brand img{display:block;width:180px;height:40px;object-fit:contain;object-position:left center}.brand small{display:block;font-size:12px;font-weight:500;color:#5d7382}.tag{text-align:right;color:#5d7382;font-size:12px}.tag strong{display:block;color:#12222f;font-size:18px}
 h1{font-size:25px;margin:26px 0 4px}.muted{color:#5d7382;font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}.label{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#5d7382;font-weight:700}.value{font-weight:650;margin-top:3px}
 table{width:100%;border-collapse:collapse;margin-top:16px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #dce7ee}th{font-size:10px;color:#5d7382;text-transform:uppercase}td:last-child,th:last-child{text-align:right}.summary{max-width:330px;margin:20px 0 0 auto}.summary div{display:flex;justify-content:space-between;padding:6px 0}.balance{margin-top:12px;padding:14px;background:#e5f4fb;border-radius:9px;display:flex;justify-content:space-between;font-weight:800}
 .actions{text-align:center;margin:18px}.actions button{background:#0088c8;border:0;color:white;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer}@media print{body{padding:0;background:#fff}.sheet{border:0;box-shadow:none;max-width:none;padding:18px}.actions{display:none}}@media(max-width:560px){body{padding:12px}.sheet{padding:22px}.grid{grid-template-columns:1fr}header{flex-direction:column}.tag{text-align:left}}
-</style></head><body><main class="sheet"><header><div class="brand">WASHKING<small>Customer invoice</small></div><div class="tag"><strong>${escapeHtml(invoice.invoice_number)}</strong>${invoice.due_date?`Due ${escapeHtml(invoice.due_date)}`:"No due date"}</div></header>
+</style></head><body><main class="sheet"><header><div class="brand"><img src="assets/washking-logo.png" alt="WashKing"><small>Customer invoice</small></div><div class="tag"><strong>${escapeHtml(invoice.invoice_number)}</strong>${invoice.due_date?`Due ${escapeHtml(invoice.due_date)}`:"No due date"}</div></header>
 <h1>Invoice</h1><div class="muted">Issued ${escapeHtml(String(invoice.created_at||"").slice(0,10)||"—")}</div>
 <div class="grid"><div><div class="label">Bill to</div><div class="value">${escapeHtml(customer.name||"Customer")}</div><div class="muted">${escapeHtml(customer.phone||"")}</div></div><div><div class="label">Payment status</div><div class="value">${escapeHtml(String(invoice.status||"").replaceAll("_"," "))}</div><div class="muted">All amounts in Ghana cedis (GH₵).</div></div></div>
 <table><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Total</th></tr></thead><tbody>${itemRows}</tbody></table>
@@ -1218,7 +2079,6 @@ let token=tokenStore.get();
 let rememberLogin=false;
 try{rememberLogin=!!token&&localStorage.getItem("washking_token")===token}catch{}
 let passwordChangeForced=false,passwordResetTarget=null;
-$("#year").textContent=new Date().getFullYear();
 function toast(msg){const x=$("#toast");x.textContent=msg;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2400)}
 function showLoginMessage(text, type="error"){
   const el=$("#message");
@@ -1231,6 +2091,7 @@ function setLoginLoading(loading){
   const label=$("#buttonText");
   if(!btn||!label)return;
   btn.disabled=loading;
+  btn.setAttribute("aria-busy",String(loading));
   label.textContent=loading?"Signing in...":"Sign in";
 }
 function statusBadge(s){const map={FULLY_PAID:["paid","Fully paid"],PARTIALLY_PAID:["partial","Partially paid"],NO_PAYMENT:["unpaid","No payment yet"]};const [c,t]=map[s]||["blue",s];return `<span class="badge ${c}">${t}</span>`}

@@ -123,7 +123,7 @@ def revenue_report(conn, period: str, start_date: date | None = None, end_date: 
         key = _bucket_key(period, date.fromisoformat(row['payment_date']))
         bucket = buckets.get(key)
         if bucket is not None:
-            bucket['revenue'] = money(bucket['revenue'] + row['amount'])
+            bucket['revenue'] = money(bucket['revenue'] + money(row['amount']))
             bucket['payments'] += 1
 
     expense_rows = conn.execute(
@@ -134,7 +134,7 @@ def revenue_report(conn, period: str, start_date: date | None = None, end_date: 
         key = _bucket_key(period, date.fromisoformat(row['expense_date']))
         bucket = buckets.get(key)
         if bucket is not None:
-            bucket['expenses'] = money(bucket['expenses'] + row['amount'])
+            bucket['expenses'] = money(bucket['expenses'] + money(row['amount']))
             bucket['expense_count'] += 1
 
     groups = list(buckets.values())

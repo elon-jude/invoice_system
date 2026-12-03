@@ -714,6 +714,55 @@ def test_revenue_reports_expenses_and_overdue_balances(monkeypatch, tmp_path):
         }).status_code == 422
 
 
+def test_financial_reports_accept_postgres_decimal_values():
+    from datetime import date
+    from decimal import Decimal
+
+    from backend.services.finance_service import executive_report, revenue_report
+
+    class Result:
+        def __init__(self, rows):
+            self.rows = rows
+
+        def fetchall(self):
+            return self.rows
+
+        def fetchone(self):
+            return self.rows[0]
+
+    class PostgresLikeConnection:
+        def execute(self, query, params=()):
+            if "SELECT payment_date,amount FROM payments" in query:
+                return Result([{"payment_date": "2026-11-27", "amount": Decimal("10.25")}])
+            if "SELECT expense_date,amount FROM expenses" in query:
+                return Result([{"expense_date": "2026-11-27", "amount": Decimal("2.50")}])
+            if "SELECT COUNT(*) AS count," in query and "FROM invoices i" in query:
+                return Result([{"count": 0, "balance": Decimal("0.00")}])
+            if "SELECT substr(created_at,1,10) AS created_date" in query:
+                return Result([{"created_date": "2026-11-27", "total": 1}])
+            if "SELECT COUNT(*) AS count,COALESCE(SUM(total_amount),0) AS total" in query:
+                return Result([{"count": 1, "total": Decimal("10.25")}])
+            if "FROM invoice_items AS items" in query:
+                return Result([{
+                    "description": "Washroom package",
+                    "quantity": Decimal("1.00"),
+                    "total": Decimal("10.25"),
+                }])
+            if "FROM payment_submissions" in query:
+                return Result([{"count": 0}])
+            raise AssertionError(f"Unexpected finance query: {query}")
+
+    conn = PostgresLikeConnection()
+    report_date = date(2026, 11, 27)
+    revenue = revenue_report(conn, "daily", report_date, report_date)
+    executive = executive_report(conn, "daily", report_date, report_date)
+
+    assert revenue["total_revenue"] == 10.25
+    assert revenue["total_expenses"] == 2.5
+    assert executive["total_revenue"] == 10.25
+    assert executive["total_expenses"] == 2.5
+
+
 def test_executive_report_aggregates_revenue_customers_invoices_and_alerts(monkeypatch, tmp_path):
     admin_headers, field_headers, _, _, _, _ = _financial_test_accounts(monkeypatch, tmp_path)
     with database.get_db() as conn:
