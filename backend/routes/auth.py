@@ -1,15 +1,84 @@
-from fastapi import APIRouter, Depends, HTTPException
-from ..auth import authenticate, create_token, create_user, get_current_user, hash_password, public_user, require_admin, verify_password
+import hashlib
+import hmac
+import math
+import uuid
+from datetime import datetime, timedelta, timezone
+
+from fastapi import APIRouter, Depends, HTTPException, Request
+
+from ..auth import (
+    SECRET,
+    authenticate,
+    create_token,
+    create_user,
+    get_current_user,
+    hash_password,
+    public_user,
+    require_admin,
+    verify_password,
+)
 from ..database import IntegrityError, get_db
 from ..schemas import LoginRequest, PasswordChange, PasswordResetRequest, UserCreate
 
 router = APIRouter(prefix='/auth', tags=['Auth'])
 
+LOGIN_FAILURE_LIMIT = 10
+LOGIN_FAILURE_WINDOW = timedelta(minutes=15)
+
 
 @router.post('/login')
-def login(p: LoginRequest):
+def login(p: LoginRequest, request: Request):
+    client_address = request.client.host if request.client else 'unknown'
+    client_key = hmac.new(
+        SECRET.encode(), client_address.encode(), hashlib.sha256
+    ).hexdigest()
+    now = datetime.now(timezone.utc)
+    window_start = (now - LOGIN_FAILURE_WINDOW).isoformat()
+    retry_after = None
+    user = None
+
     with get_db() as conn:
-        user = authenticate(conn, p.username.strip().lower(), p.password)
+        if conn.dialect == 'sqlite':
+            conn.execute('BEGIN IMMEDIATE')
+        else:
+            lock_key = int.from_bytes(bytes.fromhex(client_key)[:8], 'big', signed=True)
+            conn.execute('SELECT pg_advisory_xact_lock(?)', (lock_key,))
+
+        failures = conn.execute(
+            '''SELECT attempted_at FROM login_failures
+               WHERE client_key=? AND attempted_at>=?
+               ORDER BY attempted_at''',
+            (client_key, window_start),
+        ).fetchall()
+        if len(failures) >= LOGIN_FAILURE_LIMIT:
+            oldest_failure = datetime.fromisoformat(failures[0]['attempted_at'])
+            retry_after = max(
+                1,
+                math.ceil(
+                    (oldest_failure + LOGIN_FAILURE_WINDOW - now).total_seconds()
+                ),
+            )
+        else:
+            user = authenticate(conn, p.username.strip().lower(), p.password)
+            if user:
+                conn.commit()
+            else:
+                conn.execute(
+                    'INSERT INTO login_failures (id,client_key,attempted_at) VALUES (?,?,?)',
+                    (str(uuid.uuid4()), client_key, now.isoformat()),
+                )
+                conn.execute(
+                    'DELETE FROM login_failures WHERE attempted_at<?',
+                    ((now - timedelta(days=1)).isoformat(),),
+                )
+                conn.commit()
+
+    if retry_after is not None:
+        raise HTTPException(
+            429,
+            'Too many sign-in attempts. Please wait before trying again.',
+            headers={'Retry-After': str(retry_after)},
+        )
     if not user:
         raise HTTPException(401, 'Invalid username or password')
     return {'access_token': create_token(user), 'token_type': 'bearer', 'user': user}

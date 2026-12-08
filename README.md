@@ -145,6 +145,8 @@ This FastAPI Cloud app is configured with `backend/` as its runtime directory. I
 
 Before going live, attach a managed PostgreSQL database (such as FastAPI Cloud's Neon or Supabase integration) and set `DATABASE_URL`, `JWT_SECRET`, `ADMIN_USERNAME` and `ADMIN_PASSWORD` in the deployment's environment. Do not run production on SQLite: cloud instances can restart or scale independently, so the file is not durable shared storage. Make sure `AUTH_DISABLED` is **not** set.
 
+Login throttling allows 10 failed attempts per source IP in a rolling 15-minute window; further requests receive `429` with a `Retry-After` header. The limit is per IP, not per account, to avoid locking an individual account. Users behind the same NAT share a limit. Client addresses are stored as HMAC digests, not in plaintext. This is a baseline against repeated attempts from one source; add an edge/WAF limit for distributed traffic. When deploying behind a proxy, configure trusted-proxy handling so `request.client.host` identifies the real client address; do not trust arbitrary `X-Forwarded-For` values.
+
 To reset an existing admin password or create the configured admin if that username is missing, temporarily set `ADMIN_PASSWORD_RESET=1` in the deployment environment and deploy/restart. The app updates or creates the account matching `ADMIN_USERNAME` with `ADMIN_PASSWORD`; it does not expose either value or remove any other users. After verifying login, unset `ADMIN_PASSWORD_RESET` and redeploy so subsequent startups do not repeat the reset.
 
 After deployment, update `API_BASE` in `index.html` if the backend URL changes.
@@ -154,7 +156,7 @@ After deployment, update `API_BASE` in `index.html` if the backend URL changes.
 All endpoints except `/`, `/health` and `/auth/login` require an `Authorization: Bearer <token>` header. The development/test auth bypass is ignored in production.
 
 - `GET /health`
-- `POST /auth/login`: returns `access_token`
+- `POST /auth/login`: returns `access_token`; the source-IP login limit may return `429` with a `Retry-After` header
 - `GET /auth/me`: current account and role
 - `GET /auth/users` and `POST /auth/users`: administrator-only account management; accepted roles are `ceo`, `administrator`, `field_officer` and `customer`. New accounts must change their initial password at first sign-in. Customer accounts must be linked to one customer profile.
 - `POST /auth/password/change`: authenticated password change for every role; verifies the current password and invalidates existing sessions.

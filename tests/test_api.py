@@ -17,6 +17,7 @@ from fastapi.testclient import TestClient
 from backend import auth, database
 from backend.auth import create_token, create_user
 from backend.main import app
+from backend.routes import auth as auth_routes
 from backend.schemas import InvoiceCreate
 from backend.services.invoice_service import create_invoice
 
@@ -350,6 +351,55 @@ def test_all_roles_can_change_password_and_old_tokens_are_revoked(monkeypatch, t
             assert client.post("/auth/login", json={
                 "username": account["username"], "password": "starting-password-123",
             }).status_code == 401
+
+
+def test_login_rate_limit_is_per_client_and_returns_retry_after(monkeypatch, tmp_path):
+    monkeypatch.setattr(auth, "AUTH_DISABLED", False)
+    monkeypatch.setattr(database, "DB_PATH", tmp_path / "login-rate-limit.db")
+    monkeypatch.setattr(database, "DIALECT", "sqlite")
+    database.init_db()
+    with database.get_db() as conn:
+        create_user(conn, "rate_limit_user", "valid-password-123", "administrator")
+
+    limited_client = TestClient(app, client=("203.0.113.10", 12345))
+    with limited_client:
+        def failed_login(attempt):
+            return limited_client.post(
+                "/auth/login",
+                json={"username": "missing_user", "password": "wrong-password"},
+                headers={"X-Forwarded-For": f"198.51.100.{attempt + 1}"},
+            )
+
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            responses = list(
+                pool.map(failed_login, range(auth_routes.LOGIN_FAILURE_LIMIT + 2))
+            )
+        assert [response.status_code for response in responses].count(401) == (
+            auth_routes.LOGIN_FAILURE_LIMIT
+        )
+        assert [response.status_code for response in responses].count(429) == 2
+
+        blocked = limited_client.post(
+            "/auth/login",
+            json={
+                "username": "rate_limit_user",
+                "password": "valid-password-123",
+            },
+            headers={"Origin": "https://elon-jude.github.io"},
+        )
+        assert blocked.status_code == 429
+        assert blocked.json()["detail"] == (
+            "Too many sign-in attempts. Please wait before trying again."
+        )
+        assert 1 <= int(blocked.headers["Retry-After"]) <= 15 * 60
+        assert blocked.headers["Access-Control-Expose-Headers"] == "Retry-After"
+
+    with TestClient(app, client=("203.0.113.11", 12345)) as other_client:
+        allowed = other_client.post("/auth/login", json={
+            "username": "rate_limit_user",
+            "password": "valid-password-123",
+        })
+        assert allowed.status_code == 200
 
 
 def test_admin_password_reset_forces_change_and_revokes_existing_sessions(monkeypatch, tmp_path):

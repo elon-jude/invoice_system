@@ -143,7 +143,14 @@ CREATE INDEX IF NOT EXISTS idx_submissions_invoice_status ON payment_submissions
 CREATE INDEX IF NOT EXISTS idx_submissions_submitter ON payment_submissions(submitted_by,submitted_at);
 CREATE INDEX IF NOT EXISTS idx_expenses_date ON expenses(expense_date);
 CREATE INDEX IF NOT EXISTS idx_history_invoice ON invoice_history(invoice_id);
-CREATE INDEX IF NOT EXISTS idx_history_created ON invoice_history(created_at)
+CREATE INDEX IF NOT EXISTS idx_history_created ON invoice_history(created_at);
+CREATE TABLE IF NOT EXISTS login_failures (
+    id TEXT PRIMARY KEY, client_key TEXT NOT NULL, attempted_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_login_failures_client_time
+    ON login_failures(client_key, attempted_at);
+CREATE INDEX IF NOT EXISTS idx_login_failures_attempted_at
+    ON login_failures(attempted_at)
 '''
 
 
